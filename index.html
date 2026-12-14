@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101014">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>El Convivio 🍻</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+
+    <!-- LOADING -->
+    <div class="loader" id="loader">
+        <div class="loader-toast">
+            <span>🍺</span>
+            <span>🍻</span>
+            <span>🍺</span>
+        </div>
+        <p>Preparando el convivio...</p>
+    </div>
+
+    <main class="page-shell">
+
+        <header class="topline">
+            <span class="topline-dot"></span>
+            PLANES • AMIGOS • CONVIVIO
+            <span class="topline-emoji">🍻</span>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="floating-bottle bottle-left">🍺</div>
+            <div class="floating-bottle bottle-right">🍾</div>
+
+            <p class="eyebrow">
+                VIERNES · 18 DICIEMBRE · 7:00 P. M.
+            </p>
+
+            <h1>
+                Se viene<br>
+                <span>el convivio.</span>
+            </h1>
+
+            <p class="intro">
+                Una noche para compartir, reír y pasarla bien.
+                <br>
+                ¿Contamos contigo?
+            </p>
+
+            <!-- COUNTDOWN -->
+            <section class="countdown-card">
+
+                <p class="countdown-label">
+                    FALTA PARA EL CONVIVIO
+                </p>
+
+                <div class="countdown">
+
+                    <div class="time-unit">
+                        <strong id="days">--</strong>
+                        <span>DÍAS</span>
+                    </div>
+
+                    <div class="time-unit">
+                        <strong id="hours">--</strong>
+                        <span>HORAS</span>
+                    </div>
+
+                    <div class="time-unit">
+                        <strong id="minutes">--</strong>
+                        <span>MIN</span>
+                    </div>
+
+                    <div class="time-unit">
+                        <strong id="seconds">--</strong>
+                        <span>SEG</span>
+                    </div>
+
+                </div>
+
+                <p class="countdown-note" id="countdown-note">
+                    Ve preparando el plan. 🥂
+                </p>
+
+            </section>
+        </section>
+
+        <!-- RSVP -->
+        <section class="rsvp-card" id="rsvp">
+
+            <div class="section-heading">
+                <span class="section-icon">📝</span>
+
+                <div>
+                    <p class="eyebrow">
+                        CONFIRMACIÓN DE ASISTENCIA
+                    </p>
+                    <h2>¿Vas a venir?</h2>
+                </div>
+            </div>
+
+            <form id="rsvp-form">
+
+                <input type="hidden" name="nonce" id="nonce">
+
+                <label for="guest-name">
+                    Tu nombre
+                </label>
+
+                <input
+                    id="guest-name"
+                    name="name"
+                    type="text"
+                    maxlength="80"
+                    placeholder="Escribe tu nombre"
+                    autocomplete="name"
+                    required
+                >
+
+                <fieldset>
+                    <legend>¿Vas a asistir?</legend>
+
+                    <label class="choice">
+                        <input
+                            type="radio"
+                            name="attendance"
+                            value="Sí"
+                            required
+                        >
+
+                        <span class="choice-content">
+                            <span class="choice-emoji">🍺</span>
+                            <span>
+                                <strong>¡Sí, ahí estaré!</strong>
+                                <small>Cuenta conmigo</small>
+                            </span>
+                        </span>
+                    </label>
+
+                    <label class="choice">
+                        <input
+                            type="radio"
+                            name="attendance"
+                            value="No"
+                        >
+
+                        <span class="choice-content">
+                            <span class="choice-emoji">🥲</span>
+                            <span>
+                                <strong>No podré asistir</strong>
+                                <small>Esta vez no se pudo</small>
+                            </span>
+                        </span>
+                    </label>
+
+                </fieldset>
+
+                <!-- ÚNICO TÉRMINO -->
+                <div class="rule">
+                    <span>🍾</span>
+                    <p>
+                        <strong>La única regla:</strong>
+                        si vas, lleva tu propio waro.
+                    </p>
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="submit-button"
+                    type="submit"
+                >
+                    <span id="button-label">
+                        Enviar confirmación
+                    </span>
+                    <span>↗</span>
+                </button>
+
+                <p
+                    class="form-message"
+                    id="form-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+        </section>
+
+        <!-- CONFIRMACIÓN EXITOSA -->
+        <section
+            class="success-panel"
+            id="success-panel"
+            hidden
+        >
+
+            <div class="success-icon" id="success-icon">
+                🍻
+            </div>
+
+            <p class="eyebrow">
+                RESPUESTA REGISTRADA
+            </p>
+
+            <h2 id="success-title">
+                ¡Nos vemos!
+            </h2>
+
+            <p id="success-copy">
+                Tu confirmación quedó registrada. 🎉
+            </p>
+
+            <button
+                class="text-button"
+                id="edit-response"
+                type="button"
+            >
+                Cambiar mi respuesta
+            </button>
+
+        </section>
+
+        <footer>
+            HECHO PARA PASARLA BIEN 🍻
+        </footer>
+
+    </main>
+
+    <iframe
+        name="submit-frame"
+        id="submit-frame"
+        class="hidden-frame"
+        title="Envío de confirmación"
+    ></iframe>
+
+</body>
+</html>
